@@ -23,3 +23,24 @@ export function calculateLeaderboard(records) {
         ...participant
     }));
 }
+
+export function calculateAvgWeeklySteps(records) {
+    const totals = records.reduce((acc, record) => {
+        const { participant, steps } = record;
+
+        if (!acc[participant]) {
+            acc[participant] = {
+                totalSteps: 0,
+                weeks: 0
+            };
+        }
+        acc[participant].totalSteps += steps;
+        acc[participant].weeks += 1;
+        return acc
+    }, {});
+    return Object.entries(totals)
+    .map (([participant, data]) => ({
+        averageSteps: Math.round(data.totalSteps / data.weeks)
+    }));
+
+}

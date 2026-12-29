@@ -1,6 +1,6 @@
 import { transformSteps } from "./data.js";
-import { calculateLeaderboard } from "./statistics.js";
-import { renderLeaderboard } from "./leaderboard.js";
+import { calculateAvgWeeklySteps, calculateLeaderboard } from "./statistics.js";
+import { renderAvgWeeklySteps, renderLeaderboard } from "./ui.js";
 
 
 async function loadSteps() {
@@ -24,8 +24,10 @@ async function loadSteps() {
         const records = transformSteps(data);
 
         const leaderboard = calculateLeaderboard(records);
+        renderLeaderboard(leaderboard);
 
-        renderLeaderboard(leaderboard)
+        const weeklyAverages = calculateAvgWeeklySteps(records);
+        renderAvgWeeklySteps(weeklyAverages);
 
         console.log(`${year} records:`, records);
 
