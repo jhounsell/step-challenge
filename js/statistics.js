@@ -93,3 +93,17 @@ export function calculatePersonalBests(records) {
             personalBestWeek: data.week
         }));
 }
+
+export function calculateGaps(leaderboard) {
+    return leaderboard.map((entry, index) => {
+        const leader = leaderboard[0];
+        const previous = leaderboard[index - 1];
+        return {
+            ...entry,
+            gapToLeader: leader.totalSteps - entry.totalSteps,
+            gapToNext: previous
+                ? previous.totalSteps - entry.totalSteps
+                : 0
+        }
+    })
+}

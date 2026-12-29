@@ -15,7 +15,7 @@
             </header>
             <main data-year="2026">
                 <div class="py-5">
-                    <h2 class="py-5">Results</h2>
+                    <h2 class="py-5">Standings</h2>
                     <div id="step-data">
                     </div>
                     <div class="table-responsive">
@@ -28,7 +28,7 @@
                                     <th>Weekly average</th>
                                     <th>Daily average</th>
                                     <th>One-week record</th>
-                                    <th>Week record dates</th>
+                                    <th>Highest total week</th>
                                 </tr>
                             </thead>
                             <tbody id="leaderboard">
@@ -46,6 +46,12 @@
                             </tr>
                         </template>
                     </div>
+                    <p>
+                        <span data-dashboard="participantCount"></span> people participating.
+                    </p>
+                    <p class="fs-lg">
+                        <span data-dashboard="leader" class="fw-semibold"></span> leads the way,<span data-dashboard="gapBetweenFirstAndSecond" class="fw-semibold"></span> steps ahead of <span data-dashboard="runnerUp" class="fw-semibold"></span>.
+                    </p>
                 </div>
             </main>
              </div>

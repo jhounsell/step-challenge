@@ -15,4 +15,12 @@ export function renderDashboard(dashboardData) {
         });
         container.appendChild(row);
     });
+    document.querySelectorAll("[data-dashboard]").forEach(element => {
+        const field = element.dataset.dashboard;
+        const value = dashboardData[field];
+        element.textContent =
+            typeof value === "number"
+            ? value.toLocaleString("en-GB")
+            :value ?? "";
+    })
 }

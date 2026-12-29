@@ -1,13 +1,14 @@
 import {
     calculateLeaderboard,
+    calculateGaps,
     calculateAvgWeeklySteps,
     calculateAvgDailySteps,
-    calculatePersonalBests
+    calculatePersonalBests,
 } from "./statistics.js"
 
 export function buildDashboardData( records, year) {
 
-    const leaderboard = calculateLeaderboard(records);
+    const leaderboard = calculateGaps(calculateLeaderboard(records));
     const averages = calculateAvgWeeklySteps(records);
     const dailyAverages = calculateAvgDailySteps(records);
     const personalBests = calculatePersonalBests(records);
@@ -41,6 +42,10 @@ export function buildDashboardData( records, year) {
 
     return {
         year,
-        participants
+        participants,
+        participantCount: participants.length,
+        leader: participants[0]?.participant ?? "No leader yet",
+        runnerUp: participants[1]?.participant,
+        gapBetweenFirstAndSecond: participants[1]?.gapToLeader ?? 0,
     };
 }
