@@ -41,7 +41,8 @@ export function calculateAvgWeeklySteps(records) {
     return Object.entries(totals)
     .map (([participant, data]) => ({
         participant,
-        averageSteps: Math.round(data.totalSteps / data.weeks)
+        averageWeeklySteps: Math.round(data.totalSteps / data.weeks),
+        averageDailySteps: Math.round((data.totalSteps / data.weeks) / 7)
     }));
 
 }
