@@ -25,7 +25,7 @@ export function buildDashboardData( records, year) {
         ])
     );
     const personalBestsbyParticipant = new Map(
-        averages.map(entry => [
+        personalBests.map(entry => [
             entry.participant,
             entry
         ])
@@ -35,7 +35,8 @@ export function buildDashboardData( records, year) {
         ...entry,
         averageWeeklySteps: averagesByParticipant.get(entry.participant),
         averageDailySteps: dailyAveragesByParticipant.get(entry.participant),
-        personalBest: personalBestsbyParticipant.get(entry.participant)?.personalBestWeek
+        personalBest: personalBestsbyParticipant.get(entry.participant)?.personalBest,
+        personalBestWeek: personalBestsbyParticipant.get(entry.participant)?.personalBestWeek
     }));
 
     return {
