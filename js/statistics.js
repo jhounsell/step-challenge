@@ -13,15 +13,15 @@ export function calculateTotals(records) {
 export function calculateLeaderboard(records) {
     const totals = calculateTotals(records);
     return Object.entries(totals)
-    .map(([participant, totalSteps]) => ({
-        participant,
-        totalSteps
-    }))
-    .sort((a, b) => b.totalSteps - a.totalSteps)
-    .map((participant, index) => ({
-        rank: index +1,
-        ...participant
-    }));
+        .map(([participant, totalSteps]) => ({
+            participant,
+            totalSteps
+        }))
+        .sort((a, b) => b.totalSteps - a.totalSteps)
+        .map((participant, index) => ({
+            rank: index +1,
+            ...participant
+        }));
 }
 
 export function calculateAvgWeeklySteps(records) {
@@ -39,11 +39,11 @@ export function calculateAvgWeeklySteps(records) {
         return acc
     }, {});
     return Object.entries(totals)
-    .map(([participant, data]) => ({
-        participant,
-        averageWeeklySteps: Math.round(data.totalSteps / data.weeks),
-    }))
-    .sort((a, b) => b.averageWeeklySteps - a.averageWeeklySteps);
+        .map(([participant, data]) => ({
+            participant,
+            averageWeeklySteps: Math.round(data.totalSteps / data.weeks),
+        }))
+        .sort((a, b) => b.averageWeeklySteps - a.averageWeeklySteps);
 
 
 }
@@ -62,11 +62,29 @@ export function calculateAvgDailySteps(records) {
         return acc
     }, {});
     return Object.entries(totals)
-    .map(([participant, data]) => ({
-        participant,
-        averageDailySteps: Math.round(data.totalSteps / (data.weeks * 7)),
-    }))
-    .sort((a, b) => b.averageDailySteps - a.averageDailySteps);
+        .map(([participant, data]) => ({
+            participant,
+            averageDailySteps: Math.round(data.totalSteps / (data.weeks * 7)),
+        }))
+        .sort((a, b) => b.averageDailySteps - a.averageDailySteps);
+}
 
+export function calculatePersonalBests(records) {
+    const bests = records.reduce((aa, record) => {
+        const { participant, week, steps } = record;
 
+        if (!acc[participant] || steps > acc[participant].steps) {
+            acc[participant] = {
+                steps,
+                week
+            };
+        }
+        return acc;
+    }, {});
+    return Object.entries(bests)
+        .map(([participant, data]) => ({
+            participant,
+            personalBest: data.steps,
+            personalBestWeek: data.week
+        }));
 }
