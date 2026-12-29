@@ -11,13 +11,13 @@ export function buildDashboardData( records, year) {
     const averagesByParticipant = new Map(
         averages.map(entry => [
             entry.participant,
-            entry.averageSteps
+            entry.averageWeeklySteps
         ])
     );
 
     const participants = leaderboard.map(entry => ({
         ...entry,
-        averageSteps: averagesByParticipant.get(entry.participant)
+        averageWeeklySteps: averagesByParticipant.get(entry.participant)
     }));
 
     return {
