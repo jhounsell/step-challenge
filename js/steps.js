@@ -22,6 +22,7 @@ async function loadSteps() {
 
         // Transform spreadsheet data
         const records = transformSteps(data);
+        console.log("Transformed records:", records)
 
         const dashboardData = buildDashboardData(records, year);
         renderDashboard(dashboardData);
