@@ -1,0 +1,24 @@
+{
+  "name": "step-challenge",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jhounsell/step-challenge.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/jhounsell/step-challenge/issues"
+  },
+  "homepage": "https://github.com/jhounsell/step-challenge#readme",
+  "dependencies": {
+    "google-auth-library": "^11.4.1"
+  }
+}
