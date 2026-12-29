@@ -1,6 +1,7 @@
 import { transformSteps } from "./data.js";
 import { calculateAvgWeeklySteps, calculateLeaderboard } from "./statistics.js";
 import { renderAvgWeeklySteps, renderLeaderboard } from "./ui.js";
+import { buildDashboardData } from "./dashboard.js";
 
 
 async function loadSteps() {
@@ -23,13 +24,9 @@ async function loadSteps() {
         // Transform spreadsheet data
         const records = transformSteps(data);
 
-        const leaderboard = calculateLeaderboard(records);
-        renderLeaderboard(leaderboard);
+        const dashboardData = buildDashboardData(records, year);
 
-        const weeklyAverages = calculateAvgWeeklySteps(records);
-        renderAvgWeeklySteps(weeklyAverages);
-
-        console.log(`${year} records:`, records);
+        console.log("Dashboard data:", dashboardData)
 
         // Display transformed records for testing
        // container.textContent = JSON.stringify(records, null, 2);
