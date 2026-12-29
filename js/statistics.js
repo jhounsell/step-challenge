@@ -70,8 +70,14 @@ export function calculateAvgDailySteps(records) {
 }
 
 export function calculatePersonalBests(records) {
+    console.log("Input records:", records.slice(0, 5));
     const bests = records.reduce((acc, record) => {
         const { participant, week, steps } = record;
+        console.log({
+            participant,
+            week,
+            steps
+        });
 
         if (!acc[participant] || steps > acc[participant].steps) {
             acc[participant] = {
