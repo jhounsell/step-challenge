@@ -1,4 +1,7 @@
+import { transformSteps } from "./data.js";
+
 async function loadSteps() {
+
     const main = document.querySelector("main[data-year]");
     const year = main.dataset.year;
     const container = document.getElementById("step-data");
@@ -14,9 +17,13 @@ async function loadSteps() {
 
         const data = await response.json();
 
-        console.log(`${year} data:`, data);
+        // Transform spreadsheet data
+        const records = transformSteps(data);
 
-        container.textContent = JSON.stringify(data, null, 2);
+        console.log(`${year} records:`, records);
+
+        // Display transformed records for testing
+        container.textContent = JSON.stringify(records, null, 2);
 
     } catch (error) {
         console.error(error);
