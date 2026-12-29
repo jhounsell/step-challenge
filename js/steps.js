@@ -1,4 +1,7 @@
 import { transformSteps } from "./data.js";
+import { calculateLeaderboard } from "./statistics.js";
+import { renderLeaderboard } from "./leaderboard.js";
+
 
 async function loadSteps() {
 
@@ -19,6 +22,10 @@ async function loadSteps() {
 
         // Transform spreadsheet data
         const records = transformSteps(data);
+
+        const leaderboard = calculateLeaderboard(records);
+
+        renderLeaderboard(leaderboard)
 
         console.log(`${year} records:`, records);
 
