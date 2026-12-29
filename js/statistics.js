@@ -47,3 +47,26 @@ export function calculateAvgWeeklySteps(records) {
 
 
 }
+export function calculateAvgDailySteps(records) {
+    const totals = records.reduce((acc, record) => {
+        const { participant, steps } = record;
+
+        if (!acc[participant]) {
+            acc[participant] = {
+                totalSteps: 0,
+                weeks: 0
+            };
+        }
+        acc[participant].totalSteps += steps;
+        acc[participant].weeks += 1;
+        return acc
+    }, {});
+    return Object.entries(totals)
+    .map(([participant, data]) => ({
+        participant,
+        averageDailySteps: Math.round(data.totalSteps / (data.weeks * 7)),
+    }))
+    .sort((a, b) => b.averageDailySteps - a.averageDailySteps);
+
+
+}
