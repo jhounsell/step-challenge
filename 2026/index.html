@@ -5,44 +5,51 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Step challenge</title>
         <link rel="stylesheet" href="/css/styles.css">
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     </head>
     <body>
-        <header>
-            <h1>Step challenge 2026</h1>
-        </header>
-        <main data-year="2026">
-            <h2>Results</h2>
-            <div id="step-data">
-            </div>
+        <div class="container py-12">
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Rank</th>
-                        <th>Participant</th>
-                        <th>Total steps</th>
-                        <th>Weekly average</th>
-                        <th>Daily average</th>
-                        <th>One-week record</th>
-                        <th>Week record dates</th>
-                    </tr>
-                </thead>
-                <tbody id="leaderboard">
-                </tbody>
-            </table>
-            <template id="participant-template">
-                <tr>
-                    <td data-field="rank"></td>
-                    <td data-field="participant"></td>
-                    <td data-field="totalSteps"></td>
-                    <td data-field="averageWeeklySteps"></td>
-                    <td data-field="averageDailySteps"></td>
-                    <td data-field="personalBest"></td>
-                    <td data-field="personalBestWeek"></td>
-                </tr>
-            </template>
-
-        </main>
+            <header>
+                <h1>Step challenge 2026</h1>
+            </header>
+            <main data-year="2026">
+                <div class="py-5">
+                    <h2 class="py-5">Results</h2>
+                    <div id="step-data">
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover table-light border-secondary">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Participant</th>
+                                    <th>Total steps</th>
+                                    <th>Weekly average</th>
+                                    <th>Daily average</th>
+                                    <th>One-week record</th>
+                                    <th>Week record dates</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboard">
+                            </tbody>
+                        </table>
+                        <template id="participant-template">
+                            <tr>
+                                <td data-field="rank"></td>
+                                <td data-field="participant"></td>
+                                <td data-field="totalSteps"></td>
+                                <td data-field="averageWeeklySteps"></td>
+                                <td data-field="averageDailySteps"></td>
+                                <td data-field="personalBest"></td>
+                                <td data-field="personalBestWeek"></td>
+                            </tr>
+                        </template>
+                    </div>
+                </div>
+            </main>
+             </div>
         <script type="module" src="/js/steps.js"></script>
+        <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     </body>
 </html>
