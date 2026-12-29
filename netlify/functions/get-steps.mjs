@@ -25,7 +25,9 @@ export default async function handler(request) {
 
         // Identify the spreadsheet and range
         const spreadsheetId = process.env.GOOGLE_SHEET_ID;
-        const range = encodeURIComponent("A1:Z1000");
+        const urlParams = new URL(request.url) .searchParams;
+        const year = urlParams.get("year") || "2027";
+        const range = encodeURIComponent(`'${year}'!A1:Z1000`);
 
         // Request spreadsheet values
         const url = `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}`;
