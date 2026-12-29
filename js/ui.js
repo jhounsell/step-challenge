@@ -4,7 +4,7 @@ export function renderDashboard(dashboardData) {
     const template = document.getElementById("participant-template");
     container.replaceChildren();
     dashboardData.participants.forEach(participant => {
-        const row = template.contentEditable.cloneNode(true);
+        const row = template.content.cloneNode(true);
         row.querySelectorAll("[data-field]").forEach(element => {
             const field = element.dataset.field;
             const value = participant[field]
