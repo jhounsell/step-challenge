@@ -80,17 +80,18 @@ export function calculatePersonalBests(records) {
         });
 
         if (!acc[participant] || steps > acc[participant].steps) {
+            if (!week) {
+                console.warn("Personal best has missing week:", {
+                    participant,
+                    steps,
+                    previousBest: acc[participant],
+                    incomingRecord: record
+                });
+            }
             acc[participant] = {
                 steps,
                 week
             };
-            console.log(
-                "Updating personal best:",{
-                participant,
-                steps,
-                week
-                }
-            )
         }
         return acc;
     }, {});
