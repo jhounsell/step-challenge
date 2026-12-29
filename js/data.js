@@ -9,6 +9,7 @@ export function transformSteps(data) {
 
     weeks.forEach (row => {
         const week = row[0];
+        if (!week?.trim()) return;
         participants.forEach((participant, index) => {
             const rawSteps = row[index + 1];
             if (!rawSteps) return;

@@ -70,7 +70,6 @@ export function calculateAvgDailySteps(records) {
 }
 
 export function calculatePersonalBests(records) {
-    console.log("Input records:", records.slice(0, 5));
     const bests = records.reduce((acc, record) => {
         const { participant, week, steps } = record;
         console.log({
@@ -80,14 +79,6 @@ export function calculatePersonalBests(records) {
         });
 
         if (!acc[participant] || steps > acc[participant].steps) {
-            if (!week) {
-                console.warn("Personal best has missing week:", {
-                    participant,
-                    steps,
-                    previousBest: acc[participant],
-                    incomingRecord: record
-                });
-            }
             acc[participant] = {
                 steps,
                 week
@@ -95,7 +86,6 @@ export function calculatePersonalBests(records) {
         }
         return acc;
     }, {});
-    console.log("Final bests:", bests)
     return Object.entries(bests)
         .map(([participant, data]) => ({
             participant,
