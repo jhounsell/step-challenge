@@ -17,14 +17,5 @@ export function renderAvgWeeklySteps(averages) {
         `${entry.participant}: ${entry.averageWeeklySteps.toLocaleString("en-GB")} steps`
         weeklyContainer.appendChild(paragraph);
     });
-    const dailyContainer = document.getElementById("daily-average");
-    dailyContainer.forEach(entry => {
-        averages.forEach(entry => {
-            const paragraph = document.createElement("p");
-            paragraph.textContent = 
-            `${entry.participant}: ${entry.averageDailySteps.toLocaleString("en-GB")} steps`
-            dailyContainer.appendChild(paragraph);
-        });
-    })
 
 }
