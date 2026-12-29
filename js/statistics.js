@@ -84,10 +84,17 @@ export function calculatePersonalBests(records) {
                 steps,
                 week
             };
+            console.log(
+                "Updating personal best:",{
+                participant,
+                steps,
+                week
+                }
+            )
         }
         return acc;
     }, {});
-    console.log("Personal best accumulator:", bests)
+    console.log("Final bests:", bests)
     return Object.entries(bests)
         .map(([participant, data]) => ({
             participant,
