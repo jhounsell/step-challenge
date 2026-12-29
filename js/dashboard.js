@@ -6,7 +6,7 @@ import {
 export function buildDashboardData( records, year) {
 
     const leaderboard = calculateLeaderboard(records);
-    const weeklyAverages = calculateAvgWeeklySteps(records);
+    const averages = calculateAvgWeeklySteps(records);
 
     const averagesByParticipant = new Map(
         averages.map(entry => [
