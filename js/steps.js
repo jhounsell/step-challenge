@@ -30,7 +30,7 @@ async function loadSteps() {
         console.log(`${year} records:`, records);
 
         // Display transformed records for testing
-        container.textContent = JSON.stringify(records, null, 2);
+       // container.textContent = JSON.stringify(records, null, 2);
 
     } catch (error) {
         console.error(error);
