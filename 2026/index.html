@@ -14,15 +14,29 @@
             <h2>Results</h2>
             <div id="step-data">
             </div>
-            <div id="leaderboard">
-            </div>
-            <h2>Average steps</h2>
-            <h3>Weekly</h3>
-            <div id="weekly-average">
-            </div>
-            <h3>Daily</h3>
-            <div id="daily-average">
-            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Participant</th>
+                        <th>Total steps</th>
+                        <th>Weekly average</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard">
+                </tbody>
+            </table>
+            <template id="participant-template">
+                <tr>
+                    <td data-field="rank"></td>
+                    <td data-field="participant"></td>
+                    <td data-field="totalSteps"></td>
+                    <td data-field="averageSteps"></td>
+                </tr>
+            </template>
+
+
             <h2>Best week</h2>
             <div id="best-week"></div>
         </main>

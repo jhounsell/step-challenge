@@ -1,6 +1,7 @@
 import { transformSteps } from "./data.js";
 import { calculateAvgWeeklySteps, calculateLeaderboard } from "./statistics.js";
 import { renderAvgWeeklySteps, renderLeaderboard } from "./ui.js";
+import { renderDashboard } from "./ui.js";
 import { buildDashboardData } from "./dashboard.js";
 
 
@@ -25,6 +26,7 @@ async function loadSteps() {
         const records = transformSteps(data);
 
         const dashboardData = buildDashboardData(records, year);
+        renderDashboard(dashboardData);
 
         console.log("Dashboard data:", dashboardData)
 

@@ -1,21 +1,18 @@
-export function renderLeaderboard(leaderboard) {
+
+export function renderDashboard(dashboardData) {
     const container = document.getElementById("leaderboard");
-    leaderboard.forEach(entry => {
-        const paragraph = document.createElement("p");
-        paragraph.textContent = 
-        `${entry.rank}. ${entry.participant}: ${entry.totalSteps.toLocaleString("en-GB")} steps`;
-        container.appendChild(paragraph);
+    const template = document.getElementById("participant-template");
+    container.replaceChildren();
+    dashboardData.participants.forEach(participant => {
+        const row = template.contentEditable.cloneNode(true);
+        row.querySelectorAll("[data-field]").forEach(element => {
+            const field = element.dataset.field;
+            const value = participant[field]
+            element.textContent =
+            typeof value === "number"
+            ? value.toLocaleString("en-GB")
+            : value ?? "";
+        });
+        container.appendChild(row);
     });
-}
-
-export function renderAvgWeeklySteps(averages) {
-    const weeklyContainer = document.getElementById("weekly-average");
-    weeklyContainer.replaceChildren();
-    averages.forEach(entry => {
-        const paragraph = document.createElement("p");
-        paragraph.textContent =
-        `${entry.participant}: ${entry.averageWeeklySteps.toLocaleString("en-GB")} steps`
-        weeklyContainer.appendChild(paragraph);
-    });
-
 }
