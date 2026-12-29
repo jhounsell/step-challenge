@@ -12,10 +12,10 @@ export function transformSteps(data) {
         participants.forEach((participant, index) => {
             const rawSteps = row[index + 1];
             if (!rawSteps) return;
-            const steps = Number(rawSteps.replace(/, /g, ""));
+            const steps = Number(rawSteps.replace(/,/g, ""));
             records.push ({
                 participant,
-                weeks,
+                week,
                 steps
             });
         });
