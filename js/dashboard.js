@@ -11,7 +11,6 @@ export function buildDashboardData( records, year) {
     const averages = calculateAvgWeeklySteps(records);
     const dailyAverages = calculateAvgDailySteps(records);
     const personalBests = calculatePersonalBests(records);
-    console.log("Personal bests:", personalBests)
 
     const averagesByParticipant = new Map(
         averages.map(entry => [
