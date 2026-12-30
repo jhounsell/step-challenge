@@ -54,15 +54,16 @@ new Chart(chartCanvas, {
     options: {
         scales: {
             y: {
-                reverse: true,
+                beginAtZero: true,
                 ticks: {
-                    stepSize: 1
-                },
+                        callback: value => Number(value).toLocaleString("en-GB")
+                        },
                 title: {
-                    display: true,
-                    text: "Leaderboard position"
-                }
-            }
+                display: true,
+                text: "Cumulative steps"
+    }
+}
+
         }
     }
 });
@@ -88,7 +89,7 @@ export function buildLeaderboardChartData(leaderboardHistory) {
             const record = leaderboardHistory[week]
                 .find(record => record.participant === participant);
 
-            return record?.rank ?? null;
+            return record?.steps ?? null;
         })
     }));
 
