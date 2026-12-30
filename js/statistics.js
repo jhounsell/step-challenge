@@ -10,6 +10,40 @@ export function calculateTotals(records) {
     return totals
 }
 
+export function calculateLeaderboardHistory(records) {
+    const leaderboardHistory = {};
+    const cumulativeTotals = {};
+
+    const weeks = [...new Set(records.map(record => record.week))];
+
+    weeks.forEach(week => {
+        const weekRecords = records.filter(record => record.week === week);
+
+        weekRecords.forEach(record => {
+            const { participant, steps } = record;
+
+            if (cumulativeTotals[participant] === undefined) {
+                cumulativeTotals[participant] = 0;
+            }
+
+            cumulativeTotals[participant] += steps;
+        });
+
+        leaderboardHistory[week] = Object.entries(cumulativeTotals)
+            .map(([participant, steps]) => ({
+                participant,
+                steps
+            }))
+            .sort((a, b) => b.steps - a.steps )
+            .map((participant, index) => ({
+                rank: index+1,
+                ...participant
+            }));
+    });
+
+    return leaderboardHistory;
+}
+
 export function calculateLeaderboard(records) {
     const totals = calculateTotals(records);
     return Object.entries(totals)

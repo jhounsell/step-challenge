@@ -4,6 +4,7 @@ import {
     calculateAvgWeeklySteps,
     calculateAvgDailySteps,
     calculatePersonalBests,
+    calculateLeaderboardHistory,
 } from "./statistics.js"
 
 export function buildDashboardData( records, year) {
@@ -12,6 +13,7 @@ export function buildDashboardData( records, year) {
     const averages = calculateAvgWeeklySteps(records);
     const dailyAverages = calculateAvgDailySteps(records);
     const personalBests = calculatePersonalBests(records);
+    const leaderboardHistory = calculateLeaderboardHistory(records);
 
     const averagesByParticipant = new Map(
         averages.map(entry => [
@@ -49,6 +51,7 @@ export function buildDashboardData( records, year) {
         thirdPlace: participants[2]?.participant,
         gapBetweenFirstAndSecond: participants[1]?.gapToLeader ?? 0,
         gapBetweenSecondAndThird: participants[2]?.gapToNext ?? 0,
-        gapBetweenFirstAndThird: participants[2]?.gapToLeader ?? 0
+        gapBetweenFirstAndThird: participants[2]?.gapToLeader ?? 0,
+        leaderboardHistory
     };
 }
