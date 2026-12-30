@@ -46,6 +46,29 @@
                         <span data-dashboard="participantCount"></span> people participating.
                     </p>
 
+                    <div class="row">
+                        <div class="card card-translucent col py-5" style="max-width: 320px;">
+                            <div class="card-body">
+                                <h4 class="card-title" data-dashboard="leader"></h4>
+                                <p class="card-subtitle fg-3 fs-lg">🥇</p>
+                                <p class="card-text"><span data-dashboard="gapBetweenFirstAndSecond"></span> steps ahead of <span data-dashboard="runnerUp"></span></p>
+                            </div>
+                        </div>
+                        <div class="card card-translucent col py-5" style="max-width: 320px;">
+                            <div class="card-body">
+                                <h4 class="card-title" data-dashboard="runnerUp"></h4>
+                                <p class="card-subtitle fg-3 fs-lg">🥈</p>
+                                <p class="card-text"><span data-dashboard="gapBetweenSecondAndThird"></span> steps ahead of <span data-dashboard="thirdPlace"></span></p>
+                            </div>
+                        </div>
+                        <div class="card card-translucent col py-5" style="max-width: 320px;">
+
+                            <div class="card-body">
+                                <h4 class="card-title" data-dashboard="thirdPlace"></h4>
+                                <p class="card-subtitle fg-3 fs-lg">🥉</p>
+                                <p class="card-text"><span data-dashboard="gapBetweenFirstAndThird"></span> steps behind <span data-dashboard="leader"></span></p>
+                            </div>
+                        </div>
                     <div class="row d-flex flex-row p2">
                         <div class="card card-translucent col" style="max-width: 320px;">
                             <div class="card-body">
@@ -90,6 +113,7 @@
                             </tr>
                         </template>
                     </div>
+
                 </div>
             </main>
         <script type="module" src="/js/steps.js"></script>
