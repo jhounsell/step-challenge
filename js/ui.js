@@ -72,6 +72,10 @@ new Chart(chartCanvas, {
 export function buildLeaderboardChartData(leaderboardHistory) {
     // Get weeks in chronological order
     const weeks = Object.keys(leaderboardHistory);
+    const latestWeek = weeks[weeks.length - 1];
+    const topThree = leaderboardHistory[latestWeek]
+        .slice(0,3)
+        .map(record => record.participant);
 
     // Get all unique participants
     const participants = [
@@ -83,7 +87,7 @@ export function buildLeaderboardChartData(leaderboardHistory) {
     ];
 
     // Build one dataset per participant
-    const datasets = participants.map(participant => ({
+    const datasets = topThree.map(participant => ({
         label: participant,
         data: weeks.map(week => {
             const record = leaderboardHistory[week]
