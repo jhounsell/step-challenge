@@ -71,7 +71,7 @@ new Chart(chartCanvas, {
 
 export function buildLeaderboardChartData(leaderboardHistory) {
     // Get weeks in chronological order
-    const weeks = Object.keys(leaderboardHistory);
+    const weeks = Object.keys(leaderboardHistory).slice(-12);
     const latestWeek = weeks[weeks.length - 1];
     const topThree = leaderboardHistory[latestWeek]
         .slice(0,3)
