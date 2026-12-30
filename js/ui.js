@@ -20,7 +20,7 @@ export function renderDashboard(dashboardData) {
     const personalBestsContainer = document.getElementById("personal-bests");
     const personalBestsTemplate = document.getElementById("pb-template");
     personalBestsContainer.replaceChildren();
-    dashboardData.personalBests.forEach(record => {
+    dashboardData.participants.forEach(record => {
         const row = personalBestsTemplate.content.cloneNode(true);
         row.querySelectorAll("[data-field]").forEach(element => {
             const field = element.dataset.field;
