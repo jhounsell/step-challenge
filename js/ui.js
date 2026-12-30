@@ -14,22 +14,26 @@ export function renderDashboard(dashboardData) {
             ? value.toLocaleString("en-GB")
             : value ?? "";
         });
+    container.appendChild(row);
     });
     //Render personal bests table
-    const tbody = document.getElementById("personal-bests");
-    if (tbody) {
-        tbody.replaceChildren();
-        personalBests.forEach(record => {
-            const row = document.createElement("tr");
-            [record.participant, record.steps.toLocaleString("en-GB"), record.week]
-            .forEach(value => {
-                const cell = document.createElement("td");
-                cell.textContent = value;
-                row.appendChild(cell);
-            });
-            tbody.appendChild(row);
+    const personalBestsContainer = document.getElementById("personal-bests");
+    const personalBestsTemplate = document.getElementById("pb-template");
+    personalBestsContainer.replaceChildren();
+    dashboardData.personalBests.forEach(record => {
+        const row = personalBestsTemplate.content.cloneNode(true);
+        row.querySelectorAll("[data-field]").forEach(element => {
+            const field = element.dataset.field;
+            const value = record[field];
+
+            element.textContent =
+            typeof value === "number"
+            ? value.toLocaleString("en-GB")
+            : value ?? "";
         });
-    }
+        personalBestsContainer.appendChild(row);
+    });
+
     //Make values available for dynamic text
     document.querySelectorAll("[data-dashboard]").forEach(element => {
         const field = element.dataset.dashboard;
