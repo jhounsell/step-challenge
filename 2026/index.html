@@ -45,28 +45,37 @@
                     <p>
                         <span data-dashboard="participantCount"></span> people participating.
                     </p>
-                    <div class="row d-flex flex-row p2">
-                        <div class="card card-translucent col" style="max-width: 320px;">
-                            <div class="card-body">
-                                <h4 class="card-title" data-dashboard="leader"></h4>
-                                <p class="card-subtitle fg-3 fs-lg">🥇</p>
-                                <p class="card-text fw-bold fg-success"><span data-dashboard="gapBetweenFirstAndSecond"></span> steps ahead</p>
+                    <br>
+                    <br>
+                    <br>
+                    <div class="stack-container">
+                        <div class="row flex-row vstack sm:hstack">
+                            <div class="card card-translucent col" style="max-width: 320px;">
+                                <div class="card-body">
+                                    <h4 class="card-title" data-dashboard="leader"></h4>
+                                    <p class="card-subtitle fg-3 fs-lg">🥇</p>
+                                    <p class="card-text fw-bold fg-success"><span data-dashboard="gapBetweenFirstAndSecond"></span> steps ahead</p>
+                                </div>
+                            </div>
+                            <div class="card card-translucent col" style="max-width: 320px;">
+                                <div class="card-body">
+                                    <h4 class="card-title" data-dashboard="runnerUp"></h4>
+                                    <p class="card-subtitle fg-3 fs-lg">🥈</p>
+                                    <p class="card-text fw-bold fg-danger"><span data-dashboard="gapBetweenSecondAndThird"></span> steps behind leader</p>
+                                </div>
+                            </div>
+                            <div class="card card-translucent col" style="max-width: 320px;">
+                                <div class="card-body">
+                                    <h4 class="card-title" data-dashboard="thirdPlace"></h4>
+                                    <p class="card-subtitle fg-3 fs-lg">🥉</p>
+                                    <p class="card-text fw-bold fg-danger"><span data-dashboard="gapBetweenFirstAndThird"></span> steps behind leader</p>
+                                </div>
                             </div>
                         </div>
-                        <div class="card card-translucent col" style="max-width: 320px;">
-                            <div class="card-body">
-                                <h4 class="card-title" data-dashboard="runnerUp"></h4>
-                                <p class="card-subtitle fg-3 fs-lg">🥈</p>
-                                <p class="card-text fw-bold fg-danger"><span data-dashboard="gapBetweenSecondAndThird"></span> steps behind leader</p>
-                            </div>
-                        </div>
-                        <div class="card card-translucent col" style="max-width: 320px;">
-                            <div class="card-body">
-                                <h4 class="card-title" data-dashboard="thirdPlace"></h4>
-                                <p class="card-subtitle fg-3 fs-lg">🥉</p>
-                                <p class="card-text fw-bold fg-danger"><span data-dashboard="gapBetweenFirstAndThird"></span> steps behind leader</p>
-                            </div>
-                        </div>
+                    </div>
+                    <br>
+                    <br>
+                    <br>
                     </div>
                     <h2 class="py-5">Personal bests</h2>
                     <div class="table-responsive">
