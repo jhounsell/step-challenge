@@ -43,4 +43,57 @@ export function renderDashboard(dashboardData) {
             ? value.toLocaleString("en-GB")
             :value ?? "";
     });
+
+    //Render leaderboard history
+
+    const chartCanvas = document.getElementById("leaderboard-chart");
+
+new Chart(chartCanvas, {
+    type: "line",
+    data: dashboardData.chartData,
+    options: {
+        scales: {
+            y: {
+                reverse: true,
+                ticks: {
+                    stepSize: 1
+                },
+                title: {
+                    display: true,
+                    text: "Leaderboard position"
+                }
+            }
+        }
+    }
+});
+}
+
+export function buildLeaderboardChartData(leaderboardHistory) {
+    // Get weeks in chronological order
+    const weeks = Object.keys(leaderboardHistory);
+
+    // Get all unique participants
+    const participants = [
+        ...new Set(
+            Object.values(leaderboardHistory)
+                .flat()
+                .map(record => record.participant)
+        )
+    ];
+
+    // Build one dataset per participant
+    const datasets = participants.map(participant => ({
+        label: participant,
+        data: weeks.map(week => {
+            const record = leaderboardHistory[week]
+                .find(record => record.participant === participant);
+
+            return record?.rank ?? null;
+        })
+    }));
+
+    return {
+        labels: weeks,
+        datasets
+    };
 }
