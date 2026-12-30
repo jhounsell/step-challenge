@@ -54,7 +54,7 @@ new Chart(chartCanvas, {
     options: {
         scales: {
             y: {
-                beginAtZero: true,
+                beginAtZero: false,
                 ticks: {
                         callback: value => Number(value).toLocaleString("en-GB")
                         },
