@@ -15,7 +15,7 @@
             </header>
             <main data-year="2026">
                 <div class="py-5">
-                    <h2 class="py-5">Standings</h2>
+                    <h2 class="py-5">Leaderboard</h2>
                     <div id="step-data">
                     </div>
                     <div class="table-responsive">
@@ -27,8 +27,6 @@
                                     <th>Total steps</th>
                                     <th>Weekly average</th>
                                     <th>Daily average</th>
-                                    <th>One-week record</th>
-                                    <th>Highest total week</th>
                                 </tr>
                             </thead>
                             <tbody id="leaderboard">
@@ -41,8 +39,6 @@
                                 <td data-field="totalSteps"></td>
                                 <td data-field="averageWeeklySteps"></td>
                                 <td data-field="averageDailySteps"></td>
-                                <td data-field="personalBest"></td>
-                                <td data-field="personalBestWeek"></td>
                             </tr>
                         </template>
                     </div>
@@ -50,34 +46,52 @@
                         <span data-dashboard="participantCount"></span> people participating.
                     </p>
 
-                        <div class="row d-flex flex-row p2">
-                            <div class="card card-translucent col" style="max-width: 320px;">
-                                <div class="card-body">
-                                    <h4 class="card-title" data-dashboard="leader"></h4>
-                                    <p class="card-subtitle fg-3 fs-lg">🥇</p>
-                                    <p class="card-text fw-bold fg-success"><span data-dashboard="gapBetweenFirstAndSecond"></span> steps ahead</p>
-                                </div>
+                    <div class="row d-flex flex-row p2">
+                        <div class="card card-translucent col" style="max-width: 320px;">
+                            <div class="card-body">
+                                <h4 class="card-title" data-dashboard="leader"></h4>
+                                <p class="card-subtitle fg-3 fs-lg">🥇</p>
+                                <p class="card-text fw-bold fg-success"><span data-dashboard="gapBetweenFirstAndSecond"></span> steps ahead</p>
                             </div>
-                            <div class="card card-translucent col" style="max-width: 320px;">
-                                <div class="card-body">
-                                    <h4 class="card-title" data-dashboard="runnerUp"></h4>
-                                    <p class="card-subtitle fg-3 fs-lg">🥈</p>
-                                    <p class="card-text fw-bold fg-danger"><span data-dashboard="gapBetweenSecondAndThird"></span> steps behind leader</p>
-                                </div>
+                        </div>
+                        <div class="card card-translucent col" style="max-width: 320px;">
+                            <div class="card-body">
+                                <h4 class="card-title" data-dashboard="runnerUp"></h4>
+                                <p class="card-subtitle fg-3 fs-lg">🥈</p>
+                                <p class="card-text fw-bold fg-danger"><span data-dashboard="gapBetweenSecondAndThird"></span> steps behind leader</p>
                             </div>
-                            <div class="card card-translucent col" style="max-width: 320px;">
-
-                                <div class="card-body">
-                                    <h4 class="card-title" data-dashboard="thirdPlace"></h4>
-                                    <p class="card-subtitle fg-3 fs-lg">🥉</p>
-                                    <p class="card-text fw-bold fg-danger"><span data-dashboard="gapBetweenFirstAndThird"></span> steps behind leader</p>
-                                </div>
+                        </div>
+                        <div class="card card-translucent col" style="max-width: 320px;">
+                            <div class="card-body">
+                                <h4 class="card-title" data-dashboard="thirdPlace"></h4>
+                                <p class="card-subtitle fg-3 fs-lg">🥉</p>
+                                <p class="card-text fw-bold fg-danger"><span data-dashboard="gapBetweenFirstAndThird"></span> steps behind leader</p>
                             </div>
                         </div>
                     </div>
+                    <h2 class="py-5">Personal bests</h2>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover table-light border-secondary">
+                            <thead>
+                                <tr>
+                                    
+                                    <th>Participant</th>
+                                    <th>Best weekly total</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboard">
+                            </tbody>
+                        </table>
+                        <template id="participant-template">
+                            <tr>
+                                <td data-field="personalBest"></td>
+                                <td data-field="personalBestWeek"></td>
+                            </tr>
+                        </template>
+                    </div>
                 </div>
             </main>
-             </div>
         <script type="module" src="/js/steps.js"></script>
         <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     </body>
