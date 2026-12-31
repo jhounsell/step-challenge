@@ -4,18 +4,32 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Step challenge</title>
-        <link rel="stylesheet" href="css/styles.css">
+        <link rel="stylesheet" href="/css/styles.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     </head>
     <body>
+    <div class="container py-12">
         <header>
-            <h1>Step challenge</h1>
+            <h1 class="fs-5xl py-8">Annual step challenge</h1>
         </header>
         <main>
-            <h2>Challenges</h2>
-            <ul>
-                <li><a href="/2027/">2027 challenge</a></li>
-                <li><a href="/2026/">2026 results</a></li>
-            </ul>
+            <div class="card year-badge" style="width: 18rem;">
+                <div class="card-body">
+                    <h4 class="card-title gradient-text-color fs-2xl">2026</h4>
+                    <p class="card-text"><span data-dashboard="leader"></span> is currently winning</p>
+                    <br>
+                    <a href="/2026/" class="btn-solid year-badge"><span class="gradient-text-color">View 2026 leaderboard</span></a>
+                </div>
+            </div>
+            <div class="card year-badge" style="width: 18rem;">
+                <div class="card-body">
+                    <h4 class="card-title gradient-text-color fs-2xl">2027</h4>
+                    <p class="card-text"><span data-dashboard="leader"></span> is currently winning</p>
+                    <br>
+                    <a href="/2027/" class="btn-solid year-badge"><span class="gradient-text-color">View 2027 leaderboard</span></a>
+                </div>
+            </div>
         </main>
+    </div>
     </body>
 </html>

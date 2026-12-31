@@ -43,3 +43,10 @@
   gap: 32px;
   margin: 0;
 }
+
+.gradient-text-color {
+    background: linear-gradient(90deg, #00f2a9, #9b51e0, #ff9900);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
