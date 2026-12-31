@@ -54,6 +54,7 @@ export function buildDashboardData( records, year) {
         gapBetweenFirstAndSecond: participants[1]?.gapToLeader ?? 0,
         gapBetweenSecondAndThird: participants[2]?.gapToNext ?? 0,
         gapBetweenFirstAndThird: participants[2]?.gapToLeader ?? 0,
+        leaderSteps: participants[0].steps,
         leaderboardHistory,
         chartData
     };
