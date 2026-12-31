@@ -73,9 +73,10 @@ export function buildLeaderboardChartData(leaderboardHistory) {
     // Get weeks in chronological order
     const weeks = Object.keys(leaderboardHistory).slice(-12);
     const latestWeek = weeks[weeks.length - 1];
-    const topThree = leaderboardHistory[latestWeek]
+    const topThree = latestWeek ? leaderboardHistory[latestWeek]
         .slice(0,3)
-        .map(record => record.participant);
+        .map(record => record.participant)
+        : [];
 
     // Get all unique participants
     const participants = [
